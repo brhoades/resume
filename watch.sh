@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-inotifywait -q -m -e close_write --format %e resume.tex cv.tex |
-while read events; do
+while true; do
+  inotifywait cv.tex 2> /dev/null
   make
+  echo "Done"
 done
